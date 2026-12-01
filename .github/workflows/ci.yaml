@@ -1,0 +1,18 @@
+name: Self-Hosted CI
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux, arm64]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Runner Environment
+        run: |
+          uname -a
+          docker ps --format "table {{.Names}}\t{{.Status}}"
+  

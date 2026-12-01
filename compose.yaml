@@ -1,0 +1,14 @@
+services:
+  github-runner:
+    image: myoung34/github-runner:latest
+    container_name: github-runner
+    restart: unless-stopped
+    environment:
+      REPO_URL: "${REPO_URL}"
+      ACCESS_TOKEN: "${ACCESS_TOKEN}"
+      RUNNER_NAME: "docker-arm64-runner"
+      RUNNER_WORKDIR: "/tmp/runner/work"
+      LABELS: "self-hosted,linux,arm64"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./work:/tmp/runner/work
